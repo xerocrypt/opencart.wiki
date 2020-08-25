@@ -1,8 +1,11 @@
 ## Overview
-The opencart system follows the MVC (Model, View, Controller) pattern. The view files determine the layout and some of the styling of the opencart pages, while a set of PHP controllers generate the content to be displayed in the views. The model contains PHP data objects that represent database entities the application uses.
+The OpenCart system follows the MVC (Model, View, Controller) pattern. A simple description of how this works is that a View determines the layout and appearance of a Web site, whereas the content itself is generated and inserted into the View by a Controller. A Model contains data objects that represent database entities being processed by the Controller.
 
-Modifying an opencart interface is a little more tricky than with an ASP.NET MVC application, though, because:
-* The layout and appearance aren't actually determined by the files in the /views folder, but instead largely by the files within /templates. The latter is also where we find the CSS files that need to be modified.
-* Most users will need to modify the layout and appearance of an opencart store through the admin dashboard, and this limits modifications to what the installed modules allow. Arbritrary code cannot be inserted or modified easily.
+With OpenCart, we have a more complicated implementation of the MVC pattern, mainly because a site's appearance isn't actually determined by a set of HTML/CSHTML files in the /views directory. Also, the pattern is mirrored in the /admin and /catalog directories.
 
-In order to change the site's content or add funtionality, we must develop a module to be installed through the opencart dashboard - i.e. insert a controller, view and template file.
+There are a collection of .twig files in /view/theme/default/template/common. These, as I understand, are template files that define the general sections of the Web site's interface, such as right column, left column, header and footer. Beyond the general layout, they don't determine the appearance of an opencart site.
+
+Most users will modify the appearance of an opencart site by adding, removing and configuring modules, through the dashboard. These modules are inserted into the page sections defined by the .twig template files. The views for these modules are found in /view/theme/default/template/extension/module. Styling is determined by stylesheet.css in /view/theme/default/stylesheet.
+This means, of course, user cannot modify the site by adding arbitrary HTML/JavaScript code, but is limited to what the installed modules allow.
+
+In order to change the site's content or add functionality, we must develop at least one module to be installed through the opencart dashboard - i.e. insert a controller, view and template file.
