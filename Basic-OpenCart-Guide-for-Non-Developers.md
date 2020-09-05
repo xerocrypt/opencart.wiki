@@ -1,7 +1,4 @@
-# Basic OpenCart Guide for Non-Developers
-
-OpenCart is essentially an e-commerce platform that's typically installed on a LAMP stack - that is, it's developed in the PHP language, and works in conjunction with the Apache server and MySQL. Anyone should be able to install OpenCart on a typical standard Web hosting plan, and use it as a platform for an online store.
-The dashboard is very easy to navigate, and managing an online store should be straightforward.
+OpenCart is essentially an e-commerce platform that's typically installed on a LAMP stack - that is, it's developed in the PHP language, and works in conjunction with the Apache server and MySQL. Anyone should be able to install OpenCart on a typical standard Web hosting plan, and use it as a platform for an online store. The dashboard is very easy to navigate, and managing an online store should be straightforward.
 
 In my experience, however, actually getting an OpenCart store running required some expertise and eperience with the MVC Web application development, plus some time spent studying the files that make up the platform.
 
@@ -10,7 +7,7 @@ This page is intended to be a guide for those without the expertise.
 
 ## Disadvantages
 - You definitely need the support of developers versed in PHP and LAMP.
-- The platform must be installed on a Web server, under your own hosting plan. This means backups, business continuit and disaster recovery and security are the business' responsibility.
+- The platform must be installed on a Web server, under your own hosting plan. This means backups, business continuity and disaster recovery and security are the business' responsibility.
 - You will need to develop or install modules in order to make any significant changes to an OpenCart site or add extra features.
 - A good understanding of the MVC pattern is required.
 
@@ -21,17 +18,17 @@ Here is a case study in what could go wrong:
 - Next I needed to repair the model.
 - Thirdly, I needed to copy a specific file from a backup to the current installation.
 
-Moral of the story is that shit will happen, and you'll need access to the expertise to fix things.
+Moral of the story is that mistakes will happen, and you'll need access to the expertise to fix things.
 
 
 ## Backup and Disaster Recovery
-Personally I make a backup of the home directory in the cPanel, the option for which is found under Partial Backups.
+Personally I make a backup of the home directory in the cPanel, the option for which is found under _Partial Backups_.
 
-Also, you'll want to make backups through the dashboard, under the System - Maintenance - Backup / Restore tab. Here I'll backup everything listed - these are the database tables for the OpenCart store.
+Also, you'll want to make backups through the dashboard, under the _System - Maintenance - Backup / Restore_ tab. Here I'll backup everything listed - these are the database tables for the OpenCart store.
 
 
 ## Troubleshooting
-1. See the error log in /home/[user]/logs. This will indicate the cause of the error.
+1. See the error log in _/home/[user]/logs_. This will indicate the cause of the error.
 2. Sometimes the log entries indicate a PHP error. Fixing this shouldn't require more than a very minor change to the file and line of code indicated in the relevant log entry.
 3. Another useful diagnostic resource is the Developer feature in the Web browser. This will reveal the server response codes and which files might have failed to load.
 
@@ -43,9 +40,9 @@ Status codes are:
 
 
 ## Interface Changes
-The first concept to grasp is that of .twig files and modules, as, together, they determine what appears in the user interface.
-The .twig files determine the general layout of the page.
+The first concept to grasp is that of _.twig_ files and modules, as, together, they determine what appears in the user interface.
+The _.twig_ files determine the general layout of the page.
 
-Any additional JavaScript functions and AJAX calls should be placed in the common.js file.
+Any additional JavaScript functions and AJAX calls should be placed in the _common.js_ file.
 
-The theme cache must be reloaded. In the Dashoard tab, click the blue cog button at the top-right. In the Developer Settings modal, click the Refresh button for the theme.
+The theme cache must be reloaded. In the _Dashboard_ tab, click the blue cog button at the top-right. In the _Developer Settings_ modal, click the _Refresh_ button for the theme.
